@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+// Import package audio untuk suara
+// pastikan sudah menambah audioplayers di pubspec.yaml
+import 'package:audioplayers/audioplayers.dart'; 
+
+void main() => runApp(PandaBacaApp());
+
+class PandaBacaApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(fontFamily: 'ComicSans'), // Font lucu untuk anak
+      home: PulauHuruf(),
+    );
+  }
+}
+
+class PulauHuruf extends StatelessWidget {
+  final player = AudioPlayer();
+
+  // Data huruf, gambar, dan suara
+  final List<Map<String, String>> dataBelajar = [
+    {"huruf": "A", "kata": "Apel", "img": "🍎"},
+    {"huruf": "B", "kata": "Bola", "img": "⚽"},
+    {"huruf": "C", "kata": "Cicak", "img": "🦎"},
+    {"huruf": "D", "kata": "Domba", "img": "🐑"},
+  ];
+
+  void playSound(String huruf) {
+    // Logika untuk memutar suara huruf
+    // player.play(AssetSource('sounds/$huruf.mp3')); 
+    print("Memutar suara huruf: $huruf");
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xFFE3F2FD), // Biru muda cerah
+      appBar: AppBar(
+        title: Text("Pulau Huruf A-Z", style: TextStyle(color: Colors.white)),
+        backgroundColor: Colors.orangeAccent,
+        elevation: 0,
+      ),
+      body: GridView.builder(
+        padding: EdgeInsets.all(20),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, // Menampilkan 2 kolom
+          mainAxisSpacing: 20,
+          crossAxisSpacing: 20,
+        ),
+        itemCount: dataBelajar.length,
+        itemBuilder: (context, index) {
+          return GestureDetector(
+            onTap: () => playSound(dataBelajar[index]['huruf']!),
+            child: Card(
+              elevation: 8,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    dataBelajar[index]['img']!,
+                    style: TextStyle(fontSize: 50),
+                  ),
+                  Text(
+                    dataBelajar[index]['huruf']!,
+                    style: TextStyle(fontSize: 60, fontWeight: FontWeight.bold, color: Colors.orange),
+                  ),
+                  Text(
+                    dataBelajar[index]['kata']!,
+                    style: TextStyle(fontSize: 20, color: Colors.blueGrey),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
